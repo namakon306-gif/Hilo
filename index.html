@@ -1,307 +1,197 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HILO SHAKE AI PRO V1</title>
-<style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:tahoma,sans-serif;
-}
-body{
-    background:#111;
-    color:#fff;
-    padding:15px;
-}
-.container{
-    max-width:420px;
-    margin:auto;
-}
-h1{
-    text-align:center;
-    color:#FFD700;
-    margin-bottom:15px;
-    font-size: 22px;
-}
-.card{
-    background:#1d1d1d;
-    border:2px solid #FFD700;
-    border-radius:12px;
-    padding:12px;
-    margin-bottom:15px;
-}
-.section-title {
-    font-size: 14px;
-    font-weight: bold;
-    color: #FFD700;
-    margin-bottom: 8px;
-}
-.shake-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-}
-.btn-bounce {
-    width: 50px;
-    height: 45px;
-    font-size: 18px;
-    font-weight: bold;
-    background: #333;
-    color: #FFD700;
-    border: 1px solid #FFD700;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: all 0.1s;
-    flex-shrink: 0;
-}
-.btn-bounce:active {
-    transform: scale(0.95);
-}
-.input-group {
-    display: flex;
-    gap: 6px;
-    flex-grow: 1;
-}
-input[type=text]{
-    width: 100%;
-    height: 45px;
-    font-size: 22px;
-    text-align: center;
-    border: none;
-    border-radius: 8px;
-    background: #252525;
-    color: #fff;
-    font-weight: bold;
-}
-.label-text {
-    font-size: 12px;
-    color: #aaa;
-    min-width: 45px;
-}
-.diceArea{
-    display:flex;
-    justify-content:center;
-    gap:15px;
-    margin-top:15px;
-}
-.dice{
-    width:85px;
-    height:85px;
-    background:#fff;
-    color:#111;
-    border-radius:12px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:45px;
-    font-weight:bold;
-}
-.result{
-    margin-top:15px;
-    background:#222;
-    border-radius:10px;
-    padding:8px;
-    min-height:70px;
-    font-size:42px;
-    font-weight: bold;
-    text-align:center;
-    color:#00ff99;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-.history{
-    margin-top:12px;
-    background:#181818;
-    border-radius:10px;
-    padding:10px;
-    font-size:15px;
-    max-height:180px;
-    overflow:auto;
-    line-height: 1.5;
-}
-.btn-reset {
-    width:100%;
-    height:45px;
-    font-size:18px;
-    font-weight:bold;
-    background:#e0a800;
-    color:#111;
-    border:none;
-    border-radius:10px;
-    margin-top:10px;
-    cursor:pointer;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acoustic Dice Simulator</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #0b132b;
+      color: #ffffff;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+    h2 { color: #5bc0be; margin-bottom: 5px; }
+    p.sub { color: #8d99ae; font-size: 13px; margin-top: 0; }
+    canvas {
+      width: 100%;
+      max-width: 400px;
+      height: 150px;
+      background-color: #1c2541;
+      border: 1px solid #3a506b;
+      border-radius: 10px;
+      margin: 15px auto;
+      display: block;
+    }
+    .status-box {
+      padding: 10px;
+      margin: 10px auto;
+      max-width: 380px;
+      border-radius: 8px;
+      background-color: #1c2541;
+      font-size: 16px;
+      color: #6fffe9;
+    }
+    .dice-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+    .dice {
+      width: 60px;
+      height: 60px;
+      background-color: #ffffff;
+      color: #0b132b;
+      font-size: 28px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+    .total {
+      font-size: 22px;
+      font-weight: bold;
+      color: #ffd166;
+      margin-bottom: 20px;
+    }
+    button {
+      background-color: #5bc0be;
+      color: #0b132b;
+      border: none;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 25px;
+      cursor: pointer;
+    }
+    button:disabled {
+      background-color: #3a506b;
+      color: #8d99ae;
+    }
+  </style>
 </head>
 <body>
 
-<div class="container">
+  <h2>SOUND WAVE SCANNER</h2>
+  <p class="sub">จำลองการวิเคราะห์คลื่นเสียง (เพื่อการศึกษา)</p>
 
-    <h1>🎲 HILO SHAKE AI PRO V1</h1>
+  <canvas id="visualizer"></canvas>
+  
+  <div class="status-box" id="status">กดปุ่มด้านล่างเพื่อเปิดไมโครโฟน</div>
 
-    <div class="card">
-        <div class="section-title">ป้อนข้อมูลก่อนเขย่า & เลือกครั้งกดเริ่ม</div>
+  <div class="dice-container">
+    <div class="dice" id="d1">-</div>
+    <div class="dice" id="d2">-</div>
+    <div class="dice" id="d3">-</div>
+  </div>
+  <div class="total" id="totalText">ผลรวม: -</div>
+
+  <button id="startBtn">เริ่มจับเสียง</button>
+
+  <script>
+    const startBtn = document.getElementById('startBtn');
+    const statusText = document.getElementById('status');
+    const canvas = document.getElementById('visualizer');
+    const ctx = canvas.getContext('2d');
+    const diceEls = [document.getElementById('d1'), document.getElementById('d2'), document.getElementById('d3')];
+    const totalText = document.getElementById('totalText');
+
+    let audioCtx, analyser, dataArray, bufferLength;
+    let isShaking = false;
+    let silenceTimer = null;
+
+    // ปรับค่าความไวในการจับเสียง (ยิ่งน้อยยิ่งไวต่อเสียงเบา)
+    const SHAKE_THRESHOLD = 35; 
+
+    startBtn.addEventListener('click', async () => {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const source = audioCtx.createMediaStreamSource(stream);
         
-        <!-- แถวชุดที่ 1 -->
-        <div class="shake-row">
-            <span class="label-text">ชุดที่ 1</span>
-            <button class="btn-bounce" onclick="startShake(1)">1</button>
-            <button class="btn-bounce" onclick="startShake(2)">2</button>
-            <div class="input-group">
-                <input id="d1" type="text" maxlength="1" value="6" oninput="handleInput(this, 'd2')">
-                <input id="d2" type="text" maxlength="1" value="5" oninput="handleInput(this, 'd3')">
-                <input id="d3" type="text" maxlength="1" value="4" oninput="handleInput(this, 'd4')">
-            </div>
-        </div>
-
-        <!-- แถวชุดที่ 2 -->
-        <div class="shake-row">
-            <span class="label-text">ชุดที่ 2</span>
-            <button class="btn-bounce" onclick="startShake(3)">3</button>
-            <button class="btn-bounce" onclick="startShake(4)">4</button>
-            <div class="input-group">
-                <input id="d4" type="text" maxlength="1" value="3" oninput="handleInput(this, 'd5')">
-                <input id="d5" type="text" maxlength="1" value="2" oninput="handleInput(this, 'd6')">
-                <input id="d6" type="text" maxlength="1" value="1" oninput="handleInput(this, null)">
-            </div>
-        </div>
-    </div>
-
-    <div class="card">
-        <h2 style="text-align:center;color:#FFD700;font-size: 18px;">หน้าลูกเต๋าที่หยุด</h2>
-
-        <div class="diceArea">
-            <div class="dice" id="dice1">-</div>
-            <div class="dice" id="dice2">-</div>
-            <div class="dice" id="dice3">-</div>
-        </div>
-
-        <div class="result" id="result">-</div>
-
-        <div class="history" id="history">รอเริ่ม...</div>
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        bufferLength = analyser.frequencyBinCount;
+        dataArray = new Uint8Array(bufferLength);
         
-        <button class="btn-reset" id="resetBtn">RESET</button>
-    </div>
+        source.connect(analyser);
+        
+        startBtn.disabled = true;
+        startBtn.textContent = "กำลังทำงาน...";
+        statusText.textContent = "พร้อมรับเสียง (ลองเขย่าหรือปรบมือ)";
+        
+        drawAndAnalyze();
+      } catch (err) {
+        statusText.textContent = "ไม่สามารถเข้าถึงไมโครโฟนได้ (ต้องรันผ่าน HTTPS)";
+      }
+    });
 
-</div>
+    function drawAndAnalyze() {
+      requestAnimationFrame(drawAndAnalyze);
+      analyser.getByteTimeDomainData(dataArray);
 
-<script>
-const dice1 = document.getElementById("dice1");
-const dice2 = document.getElementById("dice2");
-const dice3 = document.getElementById("dice3");
-const result = document.getElementById("result");
-const history = document.getElementById("history");
-const resetBtn = document.getElementById("resetBtn");
+      // วาดกราฟคลื่นเสียง
+      ctx.fillStyle = '#1c2541';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = '#6fffe9';
+      ctx.beginPath();
 
-let timer = null;
-let running = false;
+      let sliceWidth = canvas.width / bufferLength;
+      let x = 0;
+      let maxAmplitude = 0;
 
-// ฟังก์ชันรวม: ตรวจสอบตัวเลข 1-6 และสั่งเด้งไปช่องถัดไปอัตโนมัติ
-function handleInput(input, nextId) {
-    // บล็อกให้พิมพ์ได้เฉพาะเลข 1-6 เท่านั้น
-    input.value = input.value.replace(/[^1-6]/g, '');
-    
-    // ถ้ามีการกรอกข้อมูลแล้ว และมี ID ของช่องถัดไป ให้เด้งโฟกัสทันที
-    if (input.value.length === 1 && nextId) {
-        document.getElementById(nextId).focus();
-    }
-}
+      for (let i = 0; i < bufferLength; i++) {
+        let v = dataArray[i] / 128.0;
+        let y = v * canvas.height / 2;
 
-function randDice(){
-    return Math.floor(Math.random()*6)+1;
-}
+        // คำนวณความแรงของเสียง (Amplitude)
+        let amplitude = Math.abs(dataArray[i] - 128);
+        if (amplitude > maxAmplitude) maxAmplitude = amplitude;
 
-function setDice(a,b,c){
-    dice1.innerHTML = a;
-    dice2.innerHTML = b;
-    dice3.innerHTML = c;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+        x += sliceWidth;
+      }
+      ctx.lineTo(canvas.width, canvas.height / 2);
+      ctx.stroke();
 
-    const diceArray = [a, b, c];
-    const singleHighlight = diceArray[Math.floor(Math.random() * diceArray.length)];
-    result.innerHTML = singleHighlight;
-}
-
-function startShake(bounceCount) {
-    if(running) return;
-    running = true;
-
-    const buttons = document.querySelectorAll(".btn-bounce");
-    buttons.forEach(btn => btn.disabled = true);
-
-    let speed = 16;
-    let frame = 0;
-    let stopFrame = bounceCount * 40;
-
-    const fx = setInterval(flash, 40);
-
-    timer = setInterval(function(){
-        frame++;
-
-        let a = randDice();
-        let b = randDice();
-        let c = randDice();
-
-        setDice(a, b, c);
-
-        if(frame >= stopFrame){
-            clearInterval(timer);
-            clearInterval(fx);
-            normal();
-            running = false;
-            buttons.forEach(btn => btn.disabled = false);
-
-            let v1 = document.getElementById("d1").value || "-";
-            let v2 = document.getElementById("d2").value || "-";
-            let v3 = document.getElementById("d3").value || "-";
-            let set1 = v1 + v2 + v3;
-            
-            history.innerHTML += `<br>ก่อน (ชุด1): ${set1} → หลัง: ${a}${b}${c}`;
-            history.scrollTop = history.scrollHeight;
+      // ตรรกะตรวจจับจังหวะเขย่าและหยุด
+      if (maxAmplitude > SHAKE_THRESHOLD) {
+        if (!isShaking) {
+          isShaking = true;
+          statusText.textContent = "กำลังตรวจจับเสียงเขย่า...";
+          statusText.style.color = "#ffd166";
         }
-    }, speed);
-}
-
-resetBtn.onclick = function(){
-    if(running) return;
-    
-    for(let i=1; i<=6; i++) {
-        document.getElementById("d" + i).value = "";
+        clearTimeout(silenceTimer);
+        
+        // ตั้งเวลา: หากเสียงเงียบลงเกิน 1.2 วินาที ให้ถือว่าหยุดเขย่าแล้วแสดงผล
+        silenceTimer = setTimeout(() => {
+          isShaking = false;
+          generateSimulatedResult();
+        }, 1200);
+      }
     }
-    
-    dice1.innerHTML = "-";
-    dice2.innerHTML = "-";
-    dice3.innerHTML = "-";
-    result.innerHTML = "-";
-    history.innerHTML = "รอเริ่ม...";
-    
-    // หลังจากรีเซ็ต ให้เคอร์เซอร์เด้งไปรอที่ช่องที่ 1 ทันทีเพื่อความสะดวก
-    document.getElementById("d1").focus();
-}
 
-function flash(){
-    dice1.style.background = "#" + Math.floor(Math.random()*16777215).toString(16);
-    dice2.style.background = "#" + Math.floor(Math.random()*16777215).toString(16);
-    dice3.style.background = "#" + Math.floor(Math.random()*16777215).toString(16);
-}
+    function generateSimulatedResult() {
+      statusText.textContent = "วิเคราะห์คลื่นเสียงเสร็จสิ้น!";
+      statusText.style.color = "#6fffe9";
 
-function normal(){
-    dice1.style.background = "#fff";
-    dice2.style.background = "#fff";
-    dice3.style.background = "#fff";
-}
-
-window.onload = function(){
-    let a = document.getElementById("d1").value || 6;
-    let b = document.getElementById("d2").value || 5;
-    let c = document.getElementById("d3").value || 4;
-    setDice(a, b, c);
-}
-</script>
-
+      let sum = 0;
+      for (let i = 0; i < 3; i++) {
+        const val = Math.floor(Math.random() * 6) + 1;
+        diceEls[i].textContent = val;
+        sum += val;
+      }
+      
+      const resultType = sum >= 11 ? "สูง (High)" : "ต่ำ (Low)";
+      totalText.textContent = `ผลรวม: ${sum} (${resultType})`;
+    }
+  </script>
 </body>
 </html>
